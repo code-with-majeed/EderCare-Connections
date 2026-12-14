@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from "react";
-import heroimg from "../../assets/Images/illustration.png";
+import heroimg1 from "../../assets/Images/illustration1.png"; // couple with sunflowers
+import heroimg2 from "../../assets/Images/illustration2.png"; // walking pair
+import heroimg3 from "../../assets/Images/illustration3.png"; // two women at desk
 
 const Hero = () => {
   const sectionRef = useRef(null);
@@ -47,9 +49,32 @@ const Hero = () => {
         className="hero-orb hero-orb-2 pointer-events-none absolute -right-20 bottom-0 h-[300px] w-[300px] rounded-full bg-[#E8B9AE]/25 blur-3xl"
       />
 
+      {/* SVG clip-path for the organic blob (invisible) */}
+      <svg aria-hidden="true" width="0" height="0" className="absolute">
+        <defs>
+          <clipPath id="hero-blob-clip" clipPathUnits="objectBoundingBox">
+            <path
+              d="
+                M 0.02 0.22
+                C 0.02 0.10, 0.10 0.04, 0.17 0.04
+                C 0.24 0.04, 0.29 0.08, 0.32 0.14
+                C 0.40 0.26, 0.46 0.36, 0.52 0.44
+                C 0.60 0.52, 0.70 0.56, 0.76 0.62
+                C 0.80 0.66, 0.80 0.74, 0.78 0.80
+                C 0.76 0.92, 0.68 0.99, 0.58 0.99
+                L 0.08 0.99
+                C 0.04 0.99, 0.02 0.97, 0.02 0.93
+                L 0.02 0.22
+                Z
+              "
+            />
+          </clipPath>
+        </defs>
+      </svg>
+
       {/* Fills the remaining screen height and centers content */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-4 py-8 sm:px-6 sm:py-10 md:flex-1 md:grid-cols-2 md:content-center md:gap-8 md:py-6 lg:grid-cols-[1.5fr_1fr] lg:gap-10 lg:px-8 lg:py-6">
-        {/* Text: full width on mobile, constrained only from md up */}
+        {/* Text */}
         <div className="w-full min-w-0 text-center md:mx-0 md:max-w-none md:text-left">
           <h1
             className="
@@ -147,79 +172,102 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Illustration */}
+        {/* Illustration — composed frame, each image floats separately (no overlap) */}
         <div className="hero-img-animate flex min-w-0 justify-center md:justify-end">
-          <img
-            src={heroimg}
-            alt="Geriatric care illustration"
-            className="h-auto w-full max-w-[280px] object-contain min-[400px]:max-w-[340px] sm:max-w-[400px] md:max-h-[calc(100svh-170px)] md:max-w-full lg:max-w-[420px] xl:max-w-[480px]"
-            style={{
-              animation: "hero-float 6s ease-in-out infinite",
-            }}
-          />
+          <div
+            className="
+              relative aspect-square w-full
+              max-w-[280px] min-[400px]:max-w-[340px] sm:max-w-[400px]
+              md:max-h-[calc(100svh-170px)] md:max-w-full
+              lg:max-w-[420px] xl:max-w-[480px]
+              overflow-hidden bg-transparent
+            "
+          >
+            {/* 1 — organic blob (walking pair) */}
+            <div className="hero-float-img hero-float-1 absolute inset-0 z-10">
+              <div className="hero-blob absolute inset-0">
+                <img
+                  src={heroimg2}
+                  alt="Care manager walking with an older client"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            </div>
+
+            {/* 2 — circle, top right (couple with sunflowers) */}
+            <div className="hero-float-img hero-float-2 absolute right-[2%] top-[2%] z-20 aspect-square w-[44%] overflow-hidden rounded-full">
+              <img
+                src={heroimg1}
+                alt="Happy older couple with flowers"
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            {/* 3 — small circle, bottom right (two women) */}
+            <div className="hero-float-img hero-float-3 absolute bottom-[4%] right-0 z-20 aspect-square w-[20%] overflow-hidden rounded-full">
+              <img
+                src={heroimg3}
+                alt="Advisor reviewing a plan with a client"
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            {/* decorative yellow dot */}
+            <div
+              aria-hidden="true"
+              className="hero-float-img hero-float-dot absolute right-[3%] top-[51%] z-20 aspect-square w-[11%] rounded-full bg-[#F2B91E]"
+            />
+          </div>
         </div>
       </div>
 
       <style>{`
-        @keyframes hero-float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-12px); }
+        .hero-blob {
+          clip-path: url(#hero-blob-clip);
+          -webkit-clip-path: url(#hero-blob-clip);
         }
+
+        /* ---------- Separate float per image (short distance) ---------- */
+        @keyframes hero-float-y-1 { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-5px,0); } }
+        @keyframes hero-float-y-2 { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-7px,0); } }
+        @keyframes hero-float-y-3 { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-5px,0); } }
+        @keyframes hero-float-y-dot { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,4px,0); } }
+
+        .hero-float-img { will-change: transform; }
+        .hero-float-1   { animation: hero-float-y-1 6s   ease-in-out infinite; }
+        .hero-float-2   { animation: hero-float-y-2 7.5s ease-in-out infinite 0.6s; }
+        .hero-float-3   { animation: hero-float-y-3 5.5s ease-in-out infinite 1.2s; }
+        .hero-float-dot { animation: hero-float-y-dot 4.5s ease-in-out infinite 0.3s; }
 
         /* ---------- Text entrance ---------- */
-        .hero-animate {
-          opacity: 0;
-        }
-
+        .hero-animate { opacity: 0; }
         .hero-animate.hero-visible {
           opacity: 1;
           animation: hero-rise 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
-
         @keyframes hero-rise {
-          from {
-            opacity: 0;
-            transform: translateY(32px);
-            filter: blur(6px);
-          }
+          from { opacity: 0; transform: translate3d(0, 32px, 0); filter: blur(6px); }
         }
-
         .hero-animate.hero-animate-delay-1 { animation-delay: 0.1s; }
         .hero-animate.hero-animate-delay-2 { animation-delay: 0.3s; }
         .hero-animate.hero-animate-delay-3 { animation-delay: 0.5s; }
         .hero-animate.hero-animate-delay-4 { animation-delay: 0.7s; }
 
         /* ---------- Illustration entrance ---------- */
-        .hero-img-animate {
-          opacity: 0;
-        }
-
+        .hero-img-animate { opacity: 0; }
         .hero-img-animate.hero-visible {
           opacity: 1;
           animation: hero-img-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards;
         }
-
         @keyframes hero-img-in {
-          from {
-            opacity: 0;
-            transform: translateX(56px) scale(0.94);
-            filter: blur(8px);
-          }
+          from { opacity: 0; transform: translate3d(56px, 0, 0) scale(0.94); filter: blur(8px); }
         }
 
         /* ---------- Background orbs ---------- */
         .hero-orb-1 { animation: hero-drift-a 14s ease-in-out infinite; }
         .hero-orb-2 { animation: hero-drift-b 18s ease-in-out infinite; }
-
-        @keyframes hero-drift-a {
-          0%, 100% { transform: translate(0, 0); }
-          50% { transform: translate(40px, 24px); }
-        }
-
-        @keyframes hero-drift-b {
-          0%, 100% { transform: translate(0, 0); }
-          50% { transform: translate(-36px, -28px); }
-        }
+        @keyframes hero-drift-a { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,24px); } }
+        @keyframes hero-drift-b { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-36px,-28px); } }
 
         /* ---------- Button ---------- */
         .hero-btn {
@@ -229,7 +277,6 @@ const Hero = () => {
                       box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
                       background-color 0.3s ease;
         }
-
         .hero-btn::before {
           content: '';
           position: absolute;
@@ -238,43 +285,26 @@ const Hero = () => {
           transform: translateX(-100%);
           transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        .hero-btn:hover::before {
-          transform: translateX(100%);
+        @media (hover: hover) and (pointer: fine) {
+          .hero-btn:hover::before { transform: translateX(100%); }
+          .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px -10px rgba(45, 92, 176, 0.55);
+          }
         }
-
-        .hero-btn:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 14px 30px -10px rgba(45, 92, 176, 0.55);
-        }
-
         .hero-btn:active {
           transform: translateY(0) scale(0.98);
           box-shadow: 0 6px 14px -8px rgba(45, 92, 176, 0.5);
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .hero-animate,
-          .hero-animate.hero-visible,
-          .hero-img-animate,
-          .hero-img-animate.hero-visible {
-            opacity: 1;
-            transform: none;
-            filter: none;
-            animation: none;
+          .hero-animate, .hero-animate.hero-visible,
+          .hero-img-animate, .hero-img-animate.hero-visible {
+            opacity: 1; transform: none; filter: none; animation: none;
           }
-          .hero-orb,
-          .hero-img-animate img {
-            animation: none !important;
-          }
-          .hero-btn,
-          .hero-btn::before {
-            transition: none;
-          }
-          .hero-btn:hover,
-          .hero-btn:active {
-            transform: none;
-          }
+          .hero-orb, .hero-float-img { animation: none !important; }
+          .hero-btn, .hero-btn::before { transition: none; }
+          .hero-btn:hover, .hero-btn:active { transform: none; }
         }
       `}</style>
     </section>

@@ -279,6 +279,7 @@ import React, { useEffect, useRef, useState } from "react";
  * - Only the first 6 service cards show by default. A "Read more" link below them
  *   expands the remaining cards with an animation ("Show less" collapses them again)
  * - Each card keeps one of the ECC brand colours as a top accent
+ * - Each card shows an icon related to its service (see ICONS, keyed by service id)
  * - Delivery classification is data-driven: set `delivery` on a service to
  *     "direct"   -> shows "Provided directly by ECC"
  *     "external" -> shows "Arranged with external providers"
@@ -410,6 +411,123 @@ const INITIAL_SERVICES = SERVICES.slice(0, INITIAL_VISIBLE);
 const EXTRA_SERVICES = SERVICES.slice(INITIAL_VISIBLE);
 
 /* ------------------------------------------------------------------ */
+/* Icons (one per service, keyed by service id)                        */
+/* ------------------------------------------------------------------ */
+
+// Each entry is the inner SVG content; the <svg> wrapper lives in ServiceCard.
+const ICONS = {
+  // clipboard with checklist
+  "assessments-care-planning": (
+    <>
+      <rect x="8" y="2" width="8" height="4" rx="1" />
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+      <path d="M12 11h4" />
+      <path d="M12 16h4" />
+      <path d="M8 11h.01" />
+      <path d="M8 16h.01" />
+    </>
+  ),
+  // care facility / building
+  "medicaid-placement": (
+    <>
+      <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+      <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+      <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+      <path d="M10 6h4" />
+      <path d="M10 10h4" />
+      <path d="M10 14h4" />
+      <path d="M10 18h4" />
+    </>
+  ),
+  // stethoscope
+  "healthcare-advocacy": (
+    <>
+      <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+      <path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4" />
+      <circle cx="20" cy="10" r="2" />
+    </>
+  ),
+  // car
+  "appointments-transportation": (
+    <>
+      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+      <circle cx="7" cy="17" r="2" />
+      <path d="M9 17h6" />
+      <circle cx="17" cy="17" r="2" />
+    </>
+  ),
+  // pill
+  "medication-support": (
+    <>
+      <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" />
+      <path d="m8.5 8.5 7 7" />
+    </>
+  ),
+  // house
+  "home-care-oversight": (
+    <>
+      <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+      <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    </>
+  ),
+  // calendar with check (visits)
+  "visits-facility-advocacy": (
+    <>
+      <path d="M8 2v4" />
+      <path d="M16 2v4" />
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M3 10h18" />
+      <path d="m9 16 2 2 4-4" />
+    </>
+  ),
+  // brain
+  "memory-dementia": (
+    <>
+      <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+      <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+      <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" />
+      <path d="M17.599 6.5a3 3 0 0 0 .399-1.375" />
+      <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+      <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+      <path d="M19.938 10.5a4 4 0 0 1 .585.396" />
+      <path d="M6 18a4 4 0 0 1-1.967-.516" />
+      <path d="M19.967 17.484A4 4 0 0 1 18 18" />
+    </>
+  ),
+  // family / group of people
+  "family-guidance": (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </>
+  ),
+  // shield with check (insurance / benefits)
+  "ltc-insurance-benefits": (
+    <>
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  // leaf (comfort / palliative)
+  "hospice-palliative": (
+    <>
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+    </>
+  ),
+};
+
+// Fallback if a service id has no icon mapped: simple circle-check
+const FALLBACK_ICON = (
+  <>
+    <circle cx="12" cy="12" r="10" />
+    <path d="m9 12 2 2 4-4" />
+  </>
+);
+
+/* ------------------------------------------------------------------ */
 /* Small reusable pieces                                               */
 /* ------------------------------------------------------------------ */
 
@@ -456,7 +574,7 @@ const ServiceCard = ({ service, index, extra = false }) => (
       style={{ backgroundColor: service.accent }}
     />
 
-    {/* icon badge */}
+    {/* icon badge — icon is specific to the service */}
     <span
       aria-hidden="true"
       className="gcs-icon mb-4 flex h-11 w-11 items-center justify-center rounded-xl"
@@ -472,7 +590,7 @@ const ServiceCard = ({ service, index, extra = false }) => (
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+        {ICONS[service.id] ?? FALLBACK_ICON}
       </svg>
     </span>
 
