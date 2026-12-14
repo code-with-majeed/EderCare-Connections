@@ -190,7 +190,7 @@
 // export default OurPurpose;
 
 import React, { useEffect, useRef } from "react";
-import old from "../../assets/Images/old-patient.jpg";
+import old from "../../assets/Images/ameri11.jpg";
 import nurse from "../../assets/Images/nurse1.jpg";
 
 const OurPurpose = () => {
@@ -312,11 +312,11 @@ const OurPurpose = () => {
       {/* Our purpose */}
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-24">
         <div className="grid grid-cols-2 items-center gap-4 sm:gap-6 md:gap-8 lg:flex lg:flex-row lg:items-center lg:justify-center lg:gap-8 xl:gap-12">
-          {/* Left image */}
+          {/* Left image — top anchored so the head/hair is never cut */}
           <img
             src={old}
             alt="Caregiver assisting a senior man by the window"
-            className="op-animate op-img order-2 aspect-[4/5] w-full rounded-md object-cover shadow-md sm:aspect-square md:mx-auto md:max-w-sm lg:order-none lg:aspect-auto lg:mx-0 lg:h-52 lg:w-40 lg:max-w-none lg:shrink-0 xl:h-64 xl:w-64"
+            className="op-animate op-img order-2 aspect-[4/5] w-full rounded-md object-cover object-top shadow-md sm:aspect-[4/5] md:mx-auto md:max-w-sm lg:order-none lg:aspect-auto lg:mx-0 lg:h-64 lg:w-44 lg:max-w-none lg:shrink-0 xl:h-80 xl:w-64"
             loading="lazy"
           />
 

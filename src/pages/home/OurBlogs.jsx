@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import blogOne from "../../assets/Images/img1.png";
 import blogTwo from "../../assets/Images/img2.png";
-import blogThree from "../../assets/Images/img3.png";
+import blogThree from "../../assets/Images/img3.jpg";
 
 const posts = [
   {

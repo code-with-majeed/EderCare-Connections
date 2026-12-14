@@ -11,7 +11,7 @@ import post5 from "../../assets/Images/blogp5.png";
 import post6 from "../../assets/Images/nygerian7.jpg";
 import post7 from "../../assets/Images/nygerian2.jpg";
 import post8 from "../../assets/Images/nygerian3.jpg";
-import post9 from "../../assets/Images/nygerian.jpg";
+import post9 from "../../assets/Images/nygerian6.jpg";
 import post10 from "../../assets/Images/nygerian4.jpg";
 
 import avatar1 from "../../assets/Images/avatar1.jpg";
@@ -92,6 +92,7 @@ const posts = [
     excerpt:
       "Aging is a journey with many chapters, each bringing new challenges and new joys. With the right mindset, healthy habits, and a strong support system, the later years can be some of the most meaningful and fulfilling of our lives....",
     image: post6,
+    imagePosition: "center 10%", // close-up portrait: show full head and face
     author: AUTHOR,
     avatar: avatar2,
     date: "21 jan, 2025",
@@ -107,17 +108,7 @@ const posts = [
     avatar: avatar2,
     date: "21 jan, 2025",
   },
-  {
-    id: 8,
-    category: "Aging",
-    title: "Managing Caregiver Guilt",
-    excerpt:
-      "Guilt is one of the most common emotions among family caregivers. Learning to recognize it, talk about it, and set realistic expectations can make a world of difference for both you and the person you care for....",
-    image: post8,
-    author: AUTHOR,
-    avatar: avatar3,
-    date: "21 jan, 2025",
-  },
+  
   {
     id: 3,
     category: "Medical Care",
@@ -125,6 +116,17 @@ const posts = [
     excerpt:
       "The way we speak to older adults matters. Elderspeak, a patronizing style of communication, can quietly undermine dignity and independence. Learn how to spot it and how to communicate with respect instead....",
     image: post3,
+    author: AUTHOR,
+    avatar: avatar3,
+    date: "21 jan, 2025",
+  },
+  {
+    id: 8,
+    category: "Aging",
+    title: "Managing Caregiver Guilt",
+    excerpt:
+      "Guilt is one of the most common emotions among family caregivers. Learning to recognize it, talk about it, and set realistic expectations can make a world of difference for both you and the person you care for....",
+    image: post8,
     author: AUTHOR,
     avatar: avatar3,
     date: "21 jan, 2025",
@@ -223,13 +225,13 @@ const FeaturedCard = ({ post }) => (
   >
     <div className="flex h-full flex-col md:min-h-[300px] md:flex-row">
       {/* Image is absolutely filled so its size never stretches the card */}
-      <div className="relative h-[220px] w-full shrink-0 overflow-hidden sm:h-[260px] md:h-auto md:w-[48%]">
+      <div className="relative h-[280px] w-full shrink-0 overflow-hidden sm:h-[300px] md:h-auto md:w-[48%]">
         <img
           src={post.image}
           alt={post.title}
           loading="lazy"
           style={{ objectPosition: post.imagePosition || DEFAULT_IMAGE_POSITION }}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="absolute inset-0 h-full w-full origin-top object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
       </div>
 
@@ -262,14 +264,14 @@ const PostCard = ({ post }) => (
     className="group h-full cursor-default overflow-hidden rounded-2xl bg-white shadow-[0_4px_18px_rgba(0,0,0,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(0,0,0,0.14)] motion-reduce:transform-none"
   >
     <div className="flex h-full flex-col">
-      {/* Taller image box + top-anchored crop so faces are fully visible */}
-      <div className="relative h-[200px] w-full shrink-0 overflow-hidden sm:h-[190px] lg:h-[190px]">
+      {/* Taller image box + top-anchored crop so the full head and face are visible */}
+      <div className="relative h-[270px] w-full shrink-0 overflow-hidden sm:h-[250px] lg:h-[270px]">
         <img
           src={post.image}
           alt={post.title}
           loading="lazy"
           style={{ objectPosition: post.imagePosition || DEFAULT_IMAGE_POSITION }}
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="h-full w-full origin-top object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <Badge category={post.category} />
       </div>

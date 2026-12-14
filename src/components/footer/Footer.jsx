@@ -125,7 +125,7 @@ const Footer = () => {
           </a>
 
           {/* Socials */}
-          <div
+          {/* <div
             style={anim(0.4)}
             className="flex items-center justify-center gap-3 sm:col-start-2 sm:row-start-2 sm:shrink-0 sm:justify-self-end sm:gap-1"
           >
@@ -147,7 +147,7 @@ const Footer = () => {
             >
               <FacebookIcon />
             </a>
-          </div>
+          </div> */}
         </div>
       </div>
 

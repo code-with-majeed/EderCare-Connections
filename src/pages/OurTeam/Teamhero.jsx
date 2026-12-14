@@ -1,6 +1,6 @@
 import React from "react";
 import heroimg1 from "../../assets/Images/team1.jpg";
-import heroimg2 from "../../assets/Images/team2.jpg";
+import heroimg2 from "../../assets/Images/image1.jpg";
 
 // Scoped keyframes (no tailwind.config changes needed)
 const animationStyles = `
@@ -99,7 +99,7 @@ const TeamHero = ({
               <img
                 src={mainImage}
                 alt="Care team members sharing a moment with a resident"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                className="h-full w-full origin-top object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
               />
             </div>
           </div>
@@ -116,7 +116,7 @@ const TeamHero = ({
               <img
                 src={secondaryImage}
                 alt="Hands holding in comfort and support"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                className="h-full w-full origin-top object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
               />
             </div>
           </div>

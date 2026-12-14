@@ -247,11 +247,11 @@ const WhyElderCare = () => {
             className="wec-yellow-shape absolute right-0 top-0 h-full w-[80%] bg-[#FFC90E]"
             style={{ borderRadius: "50% 50% 0 50%" }}
           />
-          {/* Photo (blob with pointed bottom-left tip) */}
+          {/* Photo (blob with pointed bottom-left tip) - anchored to the top so nothing is cut off */}
           <img
             src={whyImage}
             alt="Caregiver assisting a senior in a wheelchair"
-            className="absolute left-0 top-[2.5%] h-[83%] w-[90%] object-cover"
+            className="absolute left-0 top-0 h-[88%] w-[90%] object-cover object-top"
             style={{ clipPath: "url(#whyPhotoClip)" }}
           />
         </div>

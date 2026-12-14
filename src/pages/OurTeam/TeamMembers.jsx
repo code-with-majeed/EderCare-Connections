@@ -78,10 +78,11 @@ const MemberCard = ({ member }) => {
           } ${inView ? "scale-100 opacity-100" : "scale-75 opacity-0"}`}
           style={{ transitionDelay: inView ? "150ms" : "0ms" }}
         >
+          {/* Top anchored so the head/hair is never cut off */}
           <img
             src={member.image}
             alt={member.name}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none"
+            className="h-full w-full origin-top object-cover object-top transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none"
             loading="lazy"
           />
         </div>
