@@ -6,10 +6,10 @@ import logo from "../../assets/Images/logo.png";
 const navLinks = [
   { name: "Home", path: "/" },
   { name: "About", path: "/#how-we-help" },
-  { name: "Our Team", path: "/our-team" },
-  { name: "Blog", path: "/blogs" },
+  { name: "Our Team", path: "/our-team/" },
+  { name: "Blog", path: "/blogs/" },
   { name: "Services", path: "/#geriatric-care-services" },
-  { name: "Contact", path: "/contact" },
+  { name: "Contact", path: "/contact/" },
 ];
 
 const Navbar = () => {
@@ -61,7 +61,12 @@ const Navbar = () => {
 
   const isLinkActive = (link) => {
     const [linkPath, linkHash] = link.path.split("#");
-    return pathname === linkPath && hash === (linkHash ? `#${linkHash}` : "");
+    // Compare without a trailing slash, so /our-team and /our-team/ both match
+    const strip = (p) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+    return (
+      strip(pathname) === strip(linkPath) &&
+      hash === (linkHash ? `#${linkHash}` : "")
+    );
   };
 
   return (

@@ -43,7 +43,7 @@ const FamilyIcon = () => (
 );
 
 // Route of the Contact Us page
-const CONTACT_PATH = "/contact";
+const CONTACT_PATH = "/contact/";
 
 const services = [
   {

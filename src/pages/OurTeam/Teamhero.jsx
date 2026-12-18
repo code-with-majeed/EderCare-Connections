@@ -67,12 +67,12 @@ const TeamHero = ({
       <div className="relative mx-auto flex max-w-[1440px] flex-col-reverse items-center gap-10 px-5 py-10 sm:px-6 md:flex-row md:justify-between md:gap-12 md:px-10 md:py-12 lg:px-[4%] lg:py-16 xl:pr-[8%]">
         {/* Text content */}
         <div className="w-full text-center md:max-w-[540px] md:text-left">
-          <h2
+          <h1
             className="th-fade-up font-['Libre_Baskerville',serif] text-[28px] font-semibold leading-[40px] text-black sm:text-[34px] sm:leading-[48px] lg:text-[42px] lg:leading-[60px]"
             style={{ animationDelay: "0.1s" }}
           >
             {title}
-          </h2>
+          </h1>
 
           {/* Accent underline */}
           <span

@@ -9,10 +9,13 @@ import HowItWorks from "./HowItWorks";
 import OurBlogs from "./OurBlogs";
 import Testimonials from "./Testimonials";
 import TrustedBy from "./TrustedBy";
+import Seo from "../../seo/Seo";
+import { localBusiness } from "../../seo/localBusiness";
 
 const Home = () => {
   return (
     <div>
+      <Seo path="/" jsonLd={localBusiness} />
       <Hero />
       <Whatsonyourmind />
       <GeriatricCareServices />
