@@ -43,7 +43,7 @@ const FamilyIcon = () => (
 );
 
 // Route of the Contact Us page
-const CONTACT_PATH = "/contact";
+const CONTACT_PATH = "/contact/";
 
 const services = [
   {
@@ -97,7 +97,7 @@ const HowWeHelp = () => {
       className="relative w-full scroll-mt-[72px] overflow-hidden bg-gradient-to-br from-[#FBF1EC] via-[#FDFBF7] to-[#F6F3F1]"
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Libre+Baskerville:wght@500;600;700&display=swap');
+         
 
         /* ---------- Entrance ---------- */
         .hwh-animate {

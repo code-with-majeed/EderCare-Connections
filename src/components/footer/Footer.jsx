@@ -175,7 +175,7 @@ const Footer = () => {
           style={anim(0.65)}
           className="order-1 text-center sm:order-2"
         >
-          <Link to="/privacy" className={underlineLink}>
+          <Link to="/privacy/" className={underlineLink}>
             Privacy Policy
           </Link>
         </div>
@@ -198,7 +198,7 @@ const Footer = () => {
 
       {/* Keyframe animations */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap');
+        
 
         @keyframes footerFadeUp {
           from {

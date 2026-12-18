@@ -45,7 +45,7 @@ const SITUATIONS = [
   },
 ];
 
-const CONTACT_HREF = "/contact";
+const CONTACT_HREF = "/contact/";
 const CLOSE_DURATION = 220; // ms, matches the exit animation below
 
 export default function WhatsOnYourMind() {

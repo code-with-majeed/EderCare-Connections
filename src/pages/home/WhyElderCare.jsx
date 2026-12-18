@@ -51,7 +51,7 @@ const WhyElderCare = () => {
       className="relative w-full overflow-hidden bg-gradient-to-br from-[#F1F5FB] via-[#F7F9FC] to-[#FBEFEA]"
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Libre+Baskerville:wght@500;600;700&display=swap');
+         
 
         /* ---------- Entrance ---------- */
         .wec-animate {

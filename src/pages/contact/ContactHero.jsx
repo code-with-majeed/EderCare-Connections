@@ -1,18 +1,16 @@
+
 import React from "react";
 import heroimg2 from "../../assets/Images/ellipse3.jpg";
-import heroimg1 from "../../assets/Images/Ellipse 5.svg";
+
+// Optimized WebP image (replaces 11.24 MB SVG)
+const heroimg1 = "/Ellipse5-optimized.webp";
 
 /**
  * ContactHero: responsive hero section with entrance + ambient animations.
  *
- * Fonts (add once in index.html if not already loaded):
- * <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
- *
- * - No extra dependencies: animations are pure CSS keyframes (injected below).
- * - Respects `prefers-reduced-motion`.
- * - The section uses a negative top margin so the gradient shows behind the
- *   sticky, transparent Navbar. Its inner container matches the Navbar's
- *   container so both line up at every breakpoint.
+ * - No extra dependencies.
+ * - Respects prefers-reduced-motion.
+ * - Existing layout, styling and animations preserved.
  */
 
 const animationStyles = `
@@ -30,7 +28,7 @@ const animationStyles = `
 }
 @keyframes ch-reveal-img {
   from { opacity: 0; transform: scale(0.85); clip-path: circle(0% at 50% 50%); }
-  to   { opacity: 1; transform: scale(1);    clip-path: circle(75% at 50% 50%); }
+  to   { opacity: 1; transform: scale(1); clip-path: circle(75% at 50% 50%); }
 }
 @keyframes ch-line-grow {
   from { transform: scaleX(0); }
@@ -83,7 +81,8 @@ const animationStyles = `
 
 const ImageCluster = () => (
   <div className="relative mx-auto aspect-[280/200] w-full max-w-[340px] sm:max-w-[400px] md:ml-auto md:mr-0 md:w-full md:max-w-[360px] lg:max-w-[440px] xl:max-w-[500px]">
-    {/* Large circle (outer floats, inner reveals) */}
+
+    {/* Large circle */}
     <div className="ch-float absolute right-0 top-0 aspect-square w-[63%]">
       <div className="ch-reveal-img ch-delay-2 h-full w-full overflow-hidden rounded-full bg-slate-300 shadow-[0_20px_50px_-20px_rgba(45,92,176,0.45)]">
         <img
@@ -96,7 +95,7 @@ const ImageCluster = () => (
       </div>
     </div>
 
-    {/* Small circle */}
+    {/* Small circle - Optimized WebP */}
     <div className="ch-float-slow absolute left-0 top-[36%] aspect-square w-[27%]">
       <div className="ch-slide-in-left ch-delay-4 h-full w-full overflow-hidden rounded-full border-[3px] border-white bg-slate-300 shadow-lg">
         <img
@@ -136,6 +135,7 @@ export default function ContactHero() {
         aria-hidden="true"
         className="ch-drift pointer-events-none absolute -left-16 top-1/3 h-40 w-40 rounded-full bg-[#8aa1cf]/20 blur-3xl sm:h-56 sm:w-56 lg:h-72 lg:w-72"
       />
+
       <span
         aria-hidden="true"
         className="ch-drift pointer-events-none absolute -right-10 bottom-0 h-40 w-40 rounded-full bg-[#fdc614]/20 blur-3xl [animation-delay:-6s] sm:h-56 sm:w-56 lg:h-72 lg:w-72"

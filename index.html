@@ -3,11 +3,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="./src//assets//Images//logo.png"
-    />
+    <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Google Fonts: Manrope, Libre Baskerville, Poppins -->
@@ -15,11 +11,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <title>ElderCare Connections | Care Management in Fredericksburg, VA</title>
+    <!--
+      Default SEO tags, copied from the home page entry in src/seo/pages.js.
+      Seen by crawlers that don't run JavaScript. src/main.jsx removes every
+      [data-prerendered] tag before React renders, and each page's <Seo>
+      component then adds its own. No canonical or og:url here on purpose:
+      they would make every page point at the home page.
+      Keep in sync with src/seo/pages.js when the home page text changes.
+    -->
+    <title data-prerendered>ElderCare Connections | Care Management in Fredericksburg</title>
+    <meta data-prerendered name="description" content="Care management, hospital discharge planning, healthcare advocacy and long-term care Medicaid help in Fredericksburg, VA. Free phone consultation." />
+    <meta data-prerendered property="og:title" content="ElderCare Connections | Care Management in Fredericksburg" />
+    <meta data-prerendered property="og:description" content="Care management, hospital discharge planning, healthcare advocacy and long-term care Medicaid help in Fredericksburg, VA. Free phone consultation." />
+    <meta data-prerendered property="og:type" content="website" />
+    <meta data-prerendered property="og:image" content="https://eldercareva.com/logo.png" />
   </head>
   <body>
     <div id="root"></div>

@@ -10,10 +10,12 @@ import OurTeam from "./pages/OurTeam/index";
 import Blogs from "./pages/Blogs/Index";
 import Contact from "./pages/contact";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Seo from "./seo/Seo";
 
 const NotFound = () => (
   <div className="flex min-h-screen items-center justify-center text-2xl font-semibold text-gray-700">
-    Page not found
+    <Seo notFound />
+    <h1>Page not found</h1>
   </div>
 );
 

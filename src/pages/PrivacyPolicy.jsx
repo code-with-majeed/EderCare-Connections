@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Seo from "../seo/Seo";
 
 const policySections = [
   {
@@ -40,6 +41,7 @@ const policySections = [
 
 const PrivacyPolicy = () => (
   <div className="font-['Manrope',sans-serif] text-slate-800">
+    <Seo path="/privacy/" />
     <header className="relative overflow-hidden bg-gradient-to-br from-[#F1F4FA] via-[#F6F7FB] to-[#F8F8F4]">
       <div
         aria-hidden="true"
@@ -117,7 +119,7 @@ const PrivacyPolicy = () => (
           </p>
         </div>
         <Link
-          to="/contact"
+          to="/contact/"
           className="mt-5 inline-flex shrink-0 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#234a8f] transition hover:bg-[#F1F4FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2D5CB0] sm:mt-0"
         >
           Contact our team
